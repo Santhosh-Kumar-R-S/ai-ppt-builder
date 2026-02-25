@@ -4,6 +4,48 @@ Generate professional, dark-themed PowerPoint presentations instantly using AI. 
 
 ---
 
+## 🖼️ Screenshots
+
+### 🏠 Landing Page — Choose Your Mode
+
+![Landing Page](static/screenshots/01_landing_fresh.png)
+
+*Select from 4 generation modes: Academic Seminar, Prompt to PPT, Quick Generator, or Creative Mode.*
+
+---
+
+### ✍️ Topic Entry
+
+![Topic Entered](static/screenshots/02_topic_entered.png)
+
+*Type your topic or click a suggestion chip — then hit **Generate Presentation**.*
+
+---
+
+### ⏳ AI Generation in Progress
+
+![Loading Screen](static/screenshots/03_loading.png)
+
+*The AI processes your topic and builds structured slide data in ~5–10 seconds.*
+
+---
+
+### 🎛️ Editor — Title Slide Preview
+
+![Editor Title Slide](static/screenshots/04_editor.png)
+
+*The editor shows all slide thumbnails in the sidebar. The main canvas updates as you click through. Export as `.pptx` anytime.*
+
+---
+
+### 🗂️ Editor — Section Header Slide
+
+![Section Header Slide](static/screenshots/05_slide_content.png)
+
+*Different slide layouts are auto-selected by AI — section headers, content lists, flowcharts, comparisons, and more.*
+
+---
+
 ## ✨ Features
 
 - **4 Generation Modes** — Academic Seminar, Prompt-to-PPT, Quick Generator, Creative Mode
@@ -215,6 +257,14 @@ Saved to test_enhanced.pptx ✅
 | `ModuleNotFoundError` | Run `pip install -r requirements.txt` again |
 | Empty slides | Check your internet connection (Groq API requires network) |
 | Permission denied on export | Close the previously exported `.pptx` file if open |
+
+---
+
+## 🎬 Demo Video
+
+A full walkthrough demo video showing the complete flow — from entering a topic to previewing slides and exporting the `.pptx` file — can be recorded by running the app locally at `http://localhost:3000`.
+
+> To record your own demo, open the app, type a topic, and use any screen recorder (e.g. **OBS**, Windows **Game Bar** `Win+G`, or **ShareX**).
 
 ---
 
