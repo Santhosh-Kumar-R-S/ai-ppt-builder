@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI-powered presentation generator — create professional PPTX files instantly" />
+    <title>PPT Builder — AI Presentation Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- ========== LANDING SCREEN ========== -->
+    <section id="landing-screen" class="screen active">
+        <div class="landing-container">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                        <rect x="4" y="8" width="40" height="32" rx="4" fill="url(#grad1)" />
+                        <rect x="10" y="14" width="20" height="3" rx="1.5" fill="rgba(255,255,255,0.9)" />
+                        <rect x="10" y="20" width="28" height="2" rx="1" fill="rgba(255,255,255,0.4)" />
+                        <rect x="10" y="25" width="24" height="2" rx="1" fill="rgba(255,255,255,0.3)" />
+                        <rect x="10" y="30" width="26" height="2" rx="1" fill="rgba(255,255,255,0.3)" />
+                        <circle cx="36" cy="32" r="4" fill="rgba(255,255,255,0.2)" />
+                        <defs>
+                            <linearGradient id="grad1" x1="4" y1="8" x2="44" y2="40">
+                                <stop stop-color="#6C63FF" />
+                                <stop offset="1" stop-color="#00D4AA" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="brand-title">PPT Builder</h1>
+                <p class="brand-subtitle">AI-Powered Presentation Generator</p>
+            </div>
+
+            <div class="mode-selector">
+                <h2 class="mode-heading">Choose Generation Mode</h2>
+                <div class="mode-cards">
+                    <button class="mode-card active" data-mode="academic" id="mode-academic">
+                        <div class="mode-icon">🎓</div>
+                        <h3>Academic Seminar</h3>
+                        <p>Engineering-grade presentations with structured academic content</p>
+                    </button>
+                    <button class="mode-card" data-mode="prompt-to-ppt" id="mode-prompt-to-ppt">
+                        <div class="mode-icon">✍️</div>
+                        <h3>Prompt to PPT</h3>
+                        <p>Transform your detailed prompt into a full presentation</p>
+                    </button>
+                    <button class="mode-card" data-mode="quick" id="mode-quick">
+                        <div class="mode-icon">⚡</div>
+                        <h3>Quick Generator</h3>
+                        <p>Fast 5-7 slide decks for quick overviews</p>
+                    </button>
+                    <button class="mode-card" data-mode="creative" id="mode-creative">
+                        <div class="mode-icon">🎨</div>
+                        <h3>Creative Mode</h3>
+                        <p>Bold, visually striking presentations with storytelling</p>
+                    </button>
+                </div>
+            </div>
+
+            <div class="topic-input-area">
+                <div class="input-wrapper">
+                    <input type="text" id="topic-input" placeholder="Enter your presentation topic..."
+                        autocomplete="off" />
+                    <button id="generate-btn" class="generate-btn">
+                        <span class="btn-text">Generate Presentation</span>
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+                <div class="input-hints">
+                    <span class="hint-label">Try:</span>
+                    <button class="hint-chip" data-topic="Machine Learning in Healthcare">Machine Learning</button>
+                    <button class="hint-chip" data-topic="Blockchain Technology">Blockchain</button>
+                    <button class="hint-chip" data-topic="Cloud Computing Architecture">Cloud Computing</button>
+                    <button class="hint-chip" data-topic="Artificial Intelligence Ethics">AI Ethics</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== LOADING SCREEN ========== -->
+    <section id="loading-screen" class="screen">
+        <div class="loading-container">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <h2 class="loading-title">Generating Your Presentation</h2>
+            <p class="loading-subtitle" id="loading-status">Crafting slides with AI magic...</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill" id="loading-bar-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EDITOR SCREEN ========== -->
+    <section id="editor-screen" class="screen">
+        <!-- Top Bar -->
+        <header class="editor-topbar">
+            <button id="back-btn" class="topbar-btn" title="Back to Home">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
+                    <path d="M10 18l-8-8 8-8 1.4 1.4L5.8 9H18v2H5.8l5.6 5.6z" />
+                </svg>
+            </button>
+            <div class="topbar-title">
+                <span id="preso-title">Presentation Title</span>
+                <span class="topbar-badge" id="slide-counter">0 / 0</span>
+            </div>
+            <div class="topbar-actions">
+                <button id="export-btn" class="topbar-btn export-btn" title="Export as PPTX">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor">
+                        <path
+                            d="M14 11v4H4v-4H2v4a2 2 0 002 2h10a2 2 0 002-2v-4h-2zm-5-9v8.6L6.4 8 5 9.4l4 4 4-4L11.6 8 10 10.6V2H9z" />
+                    </svg>
+                    <span>Export PPTX</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Editor Area -->
+        <div class="editor-body">
+            <!-- Slide Thumbnails Sidebar -->
+            <aside class="slide-sidebar" id="slide-sidebar">
+                <div class="sidebar-header">Slides</div>
+                <div class="thumbnail-list" id="thumbnail-list">
+                    <!-- Thumbnails injected by JS -->
+                </div>
+            </aside>
+
+            <!-- Slide Canvas -->
+            <main class="slide-canvas-wrapper">
+                <div class="slide-canvas" id="slide-canvas">
+                    <!-- Slide content rendered here -->
+                </div>
+
+                <!-- Navigation -->
+                <div class="slide-nav">
+                    <button id="prev-btn" class="nav-btn" title="Previous Slide">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" />
+                        </svg>
+                    </button>
+                    <div class="nav-dots" id="nav-dots"></div>
+                    <button id="next-btn" class="nav-btn" title="Next Slide">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
+                        </svg>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- ========== ERROR TOAST ========== -->
+    <div id="error-toast" class="error-toast">
+        <span id="error-message"></span>
+        <button id="error-close" class="error-close">&times;</button>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
